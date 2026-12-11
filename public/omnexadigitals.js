@@ -675,14 +675,7 @@ function PageHome(view) {
       <button class="ox__nav ox__nav--prev" type="button" aria-label="Banner sebelumnya">${ui('chevL', 20)}</button><button class="ox__nav ox__nav--next" type="button" aria-label="Banner berikutnya">${ui('chevR', 20)}</button>
       <div class="ox__dots" role="tablist">${[0, 1, 2].map(i => `<button type="button" role="tab" aria-label="Banner ${i + 1}" aria-selected="${!i}" data-i="${i}"></button>`).join('')}</div>
     </div>
-    <div class="ox__side">${[['pln', 'Token PLN', 'Listrik prabayar'], ['ewallet', 'Saldo E-Wallet', 'DANA, OVO, GoPay, dll.']].map(([id, n, s], i) => { const x = PPOB.find(p => p.id === id); return `<a class="ox__mini ox__mini--${i + 1}" href="${Catalog.href(x)}"><span class="ox__mi">${ppobIcon(x.icon)}</span><b>${n}</b><small>${s}</small><em>Mulai ${rp(minPrice(x))}</em></a>`; }).join('')}</div>
   </div>
-  <nav class="ox__cats wrap" aria-label="Kategori">${[
-    ['/topup', ui('game', 24), 'Top Up Game'], [Catalog.href(PPOB.find(x => x.id === 'pulsa')), ppobIcon('pulsa'), 'Pulsa'],
-    [Catalog.href(PPOB.find(x => x.id === 'data')), ppobIcon('data'), 'Paket Data'], [Catalog.href(PPOB.find(x => x.id === 'pln')), ppobIcon('pln'), 'Token PLN'],
-    [Catalog.href(PPOB.find(x => x.id === 'ewallet')), ppobIcon('ewallet'), 'E-Wallet'], [Catalog.href(PPOB.find(x => x.id === 'voucher')), ppobIcon('voucher'), 'Voucher'],
-    ['/pesanan', ui('search', 22), 'Cek Transaksi'], ['/cara-pesan', ui('help', 22), 'Cara Pesan']
-  ].map(c => `<a href="${c[0]}"><span>${c[1]}</span>${c[2]}</a>`).join('')}</nav>
   </section>
 
   <section class="ccg" aria-labelledby="h-pop"><div class="wrap">
