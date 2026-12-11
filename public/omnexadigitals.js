@@ -657,30 +657,19 @@ function PageHome(view) {
 
   view.innerHTML = `
 
-  <section class="ox" aria-label="Promo"><div class="ox__in">
-    <div class="ox__main" id="ox-slider">
-      <div class="ox__track">${(() => {
-        const mp = id => rp(minPrice(PPOB.find(x => x.id === id)));
-        const ml = GAMES.find(x => x.id === 'mlbb'), icons = ['mlbb', 'ff', 'pubg', 'genshin', 'hok', 'roblox'];
-        const pul = PPOB.find(x => x.id === 'pulsa').products.slice(0, 3);
-        return [
-          `<article class="ox__slide ox__slide--1"><div class="ox__copy"><span class="ox__tag">Top Up Game</span><h1>Diamond &amp; UC<br>siap dikirim ke <em>akunmu.</em></h1><p>Mobile Legends mulai <b>${rp(minPrice(ml))}</b>. Isi ID, pilih item, bayar QRIS.</p><a class="ox__btn" href="/topup">Top Up Sekarang ${ui('arrow', 18)}</a></div>
-            <div class="ox__art ox__art--icons" aria-hidden="true">${icons.map((g, i) => `<img class="ox__ic ox__ic--${i + 1}" src="/games/${g}.jpg" alt="" width="128" height="128">`).join('')}</div></article>`,
-          `<article class="ox__slide ox__slide--2"><div class="ox__copy"><span class="ox__tag">Pulsa &amp; Kuota</span><h2>Pulsa semua operator,<br>mulai <em>${mp('pulsa')}.</em></h2><p>Isi nomor, pilih nominal, total bayar langsung terlihat.</p><a class="ox__btn" href="${Catalog.href(PPOB.find(x => x.id === 'pulsa'))}">Isi Pulsa ${ui('arrow', 18)}</a></div>
-            <div class="ox__art" aria-hidden="true"><div class="ox__phone"><span class="ox__ph-top">${ppobIcon('pulsa')}<b>Isi Pulsa</b></span>${pul.map((p, i) => `<span class="ox__row${i === 1 ? ' is-on' : ''}"><b>${esc(p.name)}</b><i>${rp(p.price)}</i></span>`).join('')}</div></div></article>`,
-          `<article class="ox__slide ox__slide--3"><div class="ox__copy"><span class="ox__tag">Bayar QRIS</span><h2>Satu QRIS untuk<br><em>semua e-wallet.</em></h2><p>Tanpa biaya admin. Simpan invoice, cek status kapan saja.</p><a class="ox__btn" href="/cara-pesan">Lihat Cara Pesan ${ui('arrow', 18)}</a></div>
-            <div class="ox__art" aria-hidden="true"><div class="ox__qr"><svg viewBox="0 0 21 21" shape-rendering="crispEdges">${(() => { let s = '', seed = 7; for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) { const f = (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13); seed = (seed * 9301 + 49297) % 233280; const on = f ? ((x % 6 === 0 || y % 6 === 0 || (x > 1 && x < 5 && y > 1 && y < 5) || (x > 15 && x < 19 && y > 1 && y < 5) || (x > 1 && x < 5 && y > 15 && y < 19)) && !((x === 1 || x === 5) && y > 0 && y < 6 && x < 7) ) : seed / 233280 > .52; if (on) s += `<rect x="${x}" y="${y}" width="1" height="1"/>`; } return s; })()}</svg><b>Rp0</b><small>biaya admin</small></div></div></article>`
-        ].join('');
-      })()}</div>
-      <button class="ox__nav ox__nav--prev" type="button" aria-label="Banner sebelumnya">${ui('chevL', 20)}</button><button class="ox__nav ox__nav--next" type="button" aria-label="Banner berikutnya">${ui('chevR', 20)}</button>
-      <div class="ox__dots" role="tablist">${[0, 1, 2].map(i => `<button type="button" role="tab" aria-label="Banner ${i + 1}" aria-selected="${!i}" data-i="${i}"></button>`).join('')}</div>
+  <section class="om" aria-labelledby="h1"><div class="om__in">
+    <div class="om__txt">
+      <p class="om__pill">${ui('game', 18)}Top Up Game &amp; Voucher Digital</p>
+      <h1 id="h1">Top Up Game<br>Lebih Cepat,<br><span>Aman, dan Simpel.</span></h1>
+      <p class="om__sub">Isi diamond, UC, dan berbagai voucher game favoritmu. Harga tampil sebelum kamu bayar.</p>
+      <ul class="om__feat"><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="8" cy="8" r="1.500"/></svg></i><span>Harga<br>di Depan</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.400 9 8 11 4.600-2 8-6 8-11V5z"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg></i><span>Bayar<br>QRIS</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i><span>Cek Status<br>Pakai Invoice</span></li></ul>
+      <div class="om__cta"><a class="om__btn om__btn--main" href="/topup">Top Up Sekarang ${ui('arrow', 18)}</a><a class="om__btn" href="/cara-pesan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M10 8.500v7l5.500-3.500z" fill="currentColor"/></svg>Lihat Cara Top Up</a></div>
     </div>
+    <img class="om__art" src="/hero/om-cards.webp" alt="Top up Mobile Legends, PUBG Mobile, dan Genshin Impact" width="840" height="530">
   </div>
-  </section>
-
-  <section class="ccg" aria-labelledby="h-pop"><div class="wrap">
-    <div class="ccg__head"><div><h2 id="h-pop">Game Populer</h2><p>Pilih game, isi ID akunmu, beres.</p></div><a href="/topup">Lihat Semua ${ui('arrow', 18)}</a></div>
-    <ul>${['mlbb', 'ff', 'pubg', 'genshin', 'hok', 'roblox', 'codm', 'magicchess'].map(id => GAMES.find(g => g.id === id)).filter(Boolean).map(g => `<li><a href="${Catalog.href(g)}"><img src="/banner/${g.id}.webp" alt="" width="464" height="194" loading="lazy"><span><b>${esc(g.name)}</b><em>${rp(minPrice(g))}</em></span></a></li>`).join('')}</ul>
+  <div class="om__games">
+    <div class="om__gh"><div><h2>Game Populer</h2><p>Pilih game favoritmu dan top up sekarang.</p></div><a href="/topup">Lihat Semua Game ${ui('arrow', 18)}</a></div>
+    <ul>${['mlbb', 'ff', 'pubg', 'genshin', 'roblox', 'hok'].map(id => GAMES.find(g => g.id === id)).filter(Boolean).map(g => `<li><a href="${Catalog.href(g)}"><img src="/games/${g.id}.jpg" alt="" width="128" height="128" loading="lazy"><span>${esc(g.name)}</span></a></li>`).join('')}</ul>
   </div></section>
 
   <section class="wrap k-sec" aria-labelledby="h-best">${secHead('Yang sering diisi', 'Tekan salah satu, nominalnya langsung terpilih.', 'h-best')}<div class="pbrd">${[['game', 'Buat yang mau mabar'], ['ppob', 'Buat kebutuhan harian']].map(g => `<div><h3>${g[1]}</h3><ul>${Catalog.featured.filter(f => f[0] === g[0]).map(f => { const svc = Catalog.service(f[0], f[1]), p = Catalog.product(svc, f[2]); return svc && p ? `<li><a href="${Catalog.href(svc, p.id)}">${svc.kind === 'game' ? `<img class="pimg" src="${svc.cover}" alt="" width="56" height="56" loading="lazy">` : ''}<span>${esc(p.name)}<small>${esc(svc.short || svc.name)}</small></span><i aria-hidden="true"></i><b>${rp(p.price)}</b></a></li>` : ''; }).join('')}</ul></div>`).join('')}</div></section>
@@ -699,21 +688,7 @@ function PageHome(view) {
     <div class="laci">${why}</div></section>
 
   <section class="wrap k-sec"><div class="k-cta2"><div><h2>Mau isi apa hari ini?</h2><p>Mulai dari pilih layanannya.</p></div><a class="btn btn--accent btn--lg" href="/isi-ulang">Lihat Layanan ${ui('arrow', 18)}</a></div></section>`;
-  const off = revealOnScroll(view);
-  // banner geser: otomatis 5 detik, berhenti saat disentuh/diarahkan; mati kalau pengguna minta gerak dikurangi
-  const sl = view.querySelector('#ox-slider'), track = sl.querySelector('.ox__track'), dots = [...sl.querySelectorAll('.ox__dots button')];
-  let cur = 0, timer = 0;
-  const show = i => { cur = (i + 3) % 3; track.style.transform = `translateX(-${cur * 100}%)`; dots.forEach((d, k) => d.setAttribute('aria-selected', String(k === cur))); };
-  const play = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show(cur + 1), 5000); };
-  dots.forEach(d => d.addEventListener('click', () => { show(+d.dataset.i); play(); }));
-  sl.querySelector('.ox__nav--prev').addEventListener('click', () => { show(cur - 1); play(); });
-  sl.querySelector('.ox__nav--next').addEventListener('click', () => { show(cur + 1); play(); });
-  sl.addEventListener('mouseenter', () => clearInterval(timer)); sl.addEventListener('mouseleave', play);
-  let x0 = null;
-  sl.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; clearInterval(timer); }, { passive: true });
-  sl.addEventListener('touchend', e => { if (x0 !== null) { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); } x0 = null; play(); });
-  play();
-  return () => { clearInterval(timer); if (typeof off === 'function') off(); };
+  return revealOnScroll(view);
 }
 
 /* Elemen muncul saat masuk layar. Kelas dipasang lewat JS, jadi tanpa JS semuanya tetap terlihat. */
