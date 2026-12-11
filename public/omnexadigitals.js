@@ -653,7 +653,7 @@ function PageHome(view) {
   const gameCard = `<a class="k-row k-row--game" href="/topup"><span class="k-row__ico">${ui('game', 30)}</span><span class="k-row__t"><b>Top Up Game</b><small>${GAMES.length} judul siap diisi.</small></span><em>Mulai ${rp(Math.min(...GAMES.map(minPrice)))}</em></a>`;
   const steps = [['Pilih barangnya', 'Cari layanan atau game yang mau diisi.'], ['Sebutkan tujuan', 'Isi nomor atau ID, lalu cocokkan nominal dan harganya.'], ['Bayar pakai QRIS', 'Setelah scan, tekan Saya Sudah Bayar dan simpan invoicenya.']]
     .map((s, i) => `<li class="k-step k-step--${i + 1}"><span class="k-step__n">Langkah ${i + 1}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('');
-  const why = [['Harga di depan', 'Harga muncul sebelum kamu menekan bayar, tanpa biaya admin tambahan.'], ['Tanpa akun', 'Cukup simpan nomor invoice untuk cek pesanan.'], ['Bisa dibatalkan', 'Selama belum dibayar, pesanan bisa kamu batalkan sendiri.'], ['Waktu bayar 24 jam', 'Lewat dari itu pesanan batal otomatis.'], ['Ada bantuan', 'Jawaban umum dan kontak ada di halaman Bantuan.']]
+  const why = [['Harga jelas dari awal', 'Total yang kamu lihat sebelum bayar adalah total yang kamu bayar. Tanpa biaya admin, tanpa biaya tersembunyi.'], ['Tidak perlu bikin akun', 'Langsung pesan tanpa daftar atau login. Nomor invoice sudah cukup untuk melacak pesananmu.'], ['Bebas batal sebelum bayar', 'Berubah pikiran? Batalkan sendiri pesananmu selama belum dibayar, tanpa perlu menghubungi siapa pun.'], ['Waktu bayar 24 jam', 'Tidak perlu terburu-buru. Pesanan menunggu 24 jam; lewat dari itu dibatalkan otomatis.'], ['Pembayaran dicek admin', 'Setelah kamu bayar, admin memastikan dana masuk lalu memproses pesananmu. Statusnya bisa dipantau di Cek Transaksi.'], ['Ada yang bisa membantu', 'Bingung atau ada kendala? Halaman Bantuan berisi jawaban pertanyaan umum dan kontak kami.']]
     .map(w => `<article class="misi"><b>${w[0]}</b><p>${w[1]}</p></article>`).join('');
   const faq = FAQ.slice(0, 4).map(f => `<details><summary>${esc(f[0])}<span class="faq__pm" aria-hidden="true"></span></summary><p>${esc(f[1])}</p></details>`).join('');
 
@@ -710,7 +710,7 @@ function PageHome(view) {
   <section class="wrap k-sec" aria-labelledby="h-faq"><div class="k-faqwrap"><div><h2 id="h-faq">Yang sering ditanyakan</h2><p class="muted">Belum terjawab? Lanjut ke halaman Bantuan.</p><a class="btn btn--ghost" href="/bantuan">Buka Bantuan ${ui('arrow', 18)}</a></div>
     <div class="faq">${faq}</div></div></section>
 
-  <section class="wrap k-sec" aria-labelledby="h-why"><div class="k-askhead"><h2 id="h-why">Aturan main</h2><p>Ketentuan singkat memesan di Omnexa.</p></div>
+  <section class="wrap k-sec" aria-labelledby="h-why"><div class="k-askhead"><h2 id="h-why">Belanja tenang di Omnexa</h2><p>Hal-hal yang perlu kamu tahu sebelum memesan.</p></div>
     <div class="laci">${why}</div></section>
 
   <section class="wrap k-sec"><div class="k-cta2"><div><h2>Mau isi apa hari ini?</h2><p>Mulai dari pilih layanannya.</p></div><a class="btn btn--accent btn--lg" href="/isi-ulang">Lihat Layanan ${ui('arrow', 18)}</a></div></section>`;
