@@ -661,6 +661,7 @@ function PageHome(view) {
 
   <section class="om" aria-labelledby="h1"><div class="om__slider" id="om-slider" aria-roledescription="carousel" aria-label="Banner"><div class="om__track">
     <div class="om__slide" aria-roledescription="slide" aria-label="1 dari 3"><div class="om__in">
+      <img class="om__mchar" src="/hero/om-m-char.webp" alt="" width="275" height="345">
     <div class="om__txt">
       <p class="om__pill">${ui('game', 18)}Top Up Game &amp; Voucher Digital</p>
       <h1 id="h1">Top Up Game<br>Lebih Cepat,<br><span>Aman, dan Simpel.</span></h1>
@@ -668,6 +669,7 @@ function PageHome(view) {
       <ul class="om__feat"><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="8" cy="8" r="1.500"/></svg></i><span>Harga<br>di Depan</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.400 9 8 11 4.600-2 8-6 8-11V5z"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg></i><span>Bayar<br>QRIS</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i><span>Cek Status<br>Pakai Invoice</span></li></ul>
       <div class="om__cta"><a class="om__btn om__btn--main" href="/topup">Top Up Sekarang ${ui('arrow', 18)}</a><a class="om__btn" href="/cara-pesan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M10 8.500v7l5.500-3.500z" fill="currentColor"/></svg>Lihat Cara Top Up</a></div>
     </div>
+    <img class="om__mwide" src="/hero/om-m-wide.webp" alt="" width="612" height="268">
     <img class="om__art" src="/hero/om-cards.webp" alt="Top up Mobile Legends, PUBG Mobile, dan Genshin Impact" width="840" height="530">
   </div></div>
     <div class="om__slide om__slide--2" aria-roledescription="slide" aria-label="2 dari 3"><div class="om__in">

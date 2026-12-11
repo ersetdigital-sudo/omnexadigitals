@@ -1706,3 +1706,26 @@ header.top,#top{border-bottom:1px solid #F3E6EF!important}
 .om__wallets{mix-blend-mode:multiply;border-radius:12px}
 .om__art--qris{-webkit-mask-image:radial-gradient(closest-side at 52% 50%,#000 62%,transparent 100%)!important;mask-image:radial-gradient(closest-side at 52% 50%,#000 62%,transparent 100%)!important}
 @media (max-width:767px){.om__art{max-height:210px}.om__wallets{max-width:280px}}
+/* HP sesuai mockup */
+.om__mchar,.om__mwide{display:none}
+@media (max-width:767px){
+.om__track{transform:none!important}
+.om__slide:not(:first-child),.om__dots{display:none!important}
+.om__slide:first-child .om__art{display:none}
+.om__in{position:relative}
+.om__mchar{display:block;position:absolute;right:0;top:4px;width:44%;max-width:210px;height:auto;z-index:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%),linear-gradient(180deg,#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 22%),linear-gradient(180deg,#000 80%,transparent);mask-composite:intersect}
+.om__txt{position:relative;z-index:1}
+.om h1{font-size:clamp(28px,8.2vw,36px)!important;max-width:11.5em}
+.om__sub{max-width:62%;font-size:14.500px}
+.om__feat{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0!important;margin-top:20px;padding:16px 4px;border-radius:20px;background:#fff;box-shadow:0 12px 30px -18px rgba(225,29,99,.4)}
+.om__feat li{flex-direction:column;text-align:center;gap:8px;padding:0 4px!important;margin:0!important;border:0!important;border-right:1px solid #F1E6EE!important;font-size:13px}
+.om__feat li:last-child{border-right:0!important}
+.om__cta{display:grid;gap:12px;margin-top:18px}
+.om__btn{min-height:52px;border-radius:99px}
+.om__mwide{display:block;width:100%;height:auto;margin:22px 0 0;border-radius:22px;box-shadow:0 18px 34px -20px rgba(23,18,31,.5)}
+.om__games{padding-top:26px}
+section[aria-labelledby="h-best"]>.k-sh{position:relative;overflow:hidden;text-align:left;margin:0 0 16px;padding:22px 46% 22px 20px;border-radius:22px;background:url(/hero/om-m-pad.webp) right center/auto 100% no-repeat,linear-gradient(120deg,#FFF1F6,#FDDCE9)}
+section[aria-labelledby="h-best"]>.k-sh h2{font-size:24px}
+section[aria-labelledby="h-best"]>.k-sh p{margin-top:6px;font-size:14px}
+}
+@media (max-width:767px){.om h1{font-size:clamp(25px,7.2vw,31px)!important}.om__mchar{top:34px;width:42%}.om__sub{max-width:58%}.om__pill{font-size:12.500px}}
