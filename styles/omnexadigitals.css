@@ -1729,3 +1729,30 @@ section[aria-labelledby="h-best"]>.k-sh h2{font-size:24px}
 section[aria-labelledby="h-best"]>.k-sh p{margin-top:6px;font-size:14px}
 }
 @media (max-width:767px){.om h1{font-size:clamp(25px,7.2vw,31px)!important}.om__mchar{top:34px;width:42%}.om__sub{max-width:58%}.om__pill{font-size:12.500px}}
+/* Kebutuhan harian: satu panel daftar, bukan kartu warna-warni */
+.bento{display:grid!important;grid-template-columns:1fr!important;grid-auto-rows:auto!important;gap:0!important;padding:6px;background:#fff;border:1px solid #F1E6EE;border-radius:24px;box-shadow:0 16px 36px -26px rgba(225,29,99,.45)}
+.bento__c{grid-column:auto!important;grid-row:auto!important;min-height:0!important;flex-direction:row!important;align-items:center;gap:14px!important;padding:14px 12px!important;border-radius:16px!important;background:transparent!important;color:#17121F!important;box-shadow:none!important;transform:none!important}
+.bento__c+.bento__c{border-top:1px solid #F4ECF1}
+.bento__c:hover{background:#FDF4F8!important}
+.bento__c .bento__i{flex:none;width:48px!important;height:48px!important;border-radius:14px;background:#FDE7EF!important;color:#E11D63}
+.bento__c .bento__i svg{width:24px!important;height:24px!important}
+.bento__c .bento__t b{font-size:16.500px!important}
+.bento__c .bento__t small{font-size:13px!important;color:#6B6475;opacity:1}
+.bento__c em{align-self:center!important;flex:none;background:none!important;color:#E11D63!important;padding:0!important;font-size:14px}
+.bento__c::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid #C9B6C2;border-top:2px solid #C9B6C2;rotate:45deg;margin:0 6px 0 -2px}
+.tgh{border-style:solid!important;border-width:1px!important;border-color:#F1E6EE!important;background:#fff}
+@media (min-width:768px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:10px!important}.bento__c+.bento__c{border-top:0}.bento__c:nth-child(n+3){border-top:1px solid #F4ECF1}}
+@media (max-width:480px){.bento__c .bento__t small{display:none}.bento__c em{font-size:13px}}
+
+/* Game Populer: ikon besar penuh, nama + harga rata kiri */
+.om__games li a{align-items:stretch!important;text-align:left!important;gap:0!important;padding:8px 8px 12px!important;border-radius:20px!important}
+.om__games li img{width:100%!important;height:auto!important;aspect-ratio:1;border-radius:14px!important;box-shadow:none!important}
+.om__games li a span{display:block!important;min-height:0!important;margin:10px 4px 0;font-size:14.500px;font-weight:700;text-align:left;justify-content:flex-start}
+.om__games li a small{display:block;margin:2px 4px 0;color:#E11D63;font-weight:700;font-size:13px}
+@media (max-width:767px){.om__games li a span{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.om__games li a small{font-size:12px}}
+
+/* HP: teks kartu "Yang sering diisi" tidak menimpa gambar stik */
+@media (max-width:767px){section[aria-labelledby="h-best"]>.k-sh{padding:20px 40% 20px 18px!important;background-size:auto 78%,auto!important;background-position:right 6px center,0 0!important}section[aria-labelledby="h-best"]>.k-sh h2{font-size:20px!important}section[aria-labelledby="h-best"]>.k-sh p{font-size:13px!important}}
+.bento{overflow:hidden}.bento__c{border-radius:0!important}
+section[aria-labelledby="h-best"]>.k-sh{background-blend-mode:multiply}
+@media (max-width:767px){.om__games li a span{white-space:normal!important;overflow:visible;min-height:2.6em!important;line-height:1.3}.om__games li a small{white-space:nowrap;font-size:11.500px}}
