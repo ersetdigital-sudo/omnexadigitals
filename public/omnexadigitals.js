@@ -211,6 +211,7 @@ const UI_ICONS = {
 
 UI_ICONS.bars = '<path d="M4 20v-3M10 20v-7M16 20V9M21 20V4"/>';
 UI_ICONS.bolt = '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>';
+UI_ICONS.grid = '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>';
 function ui(name, size) {
   const s = size || 20;
   return `<svg class="ico" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${UI_ICONS[name] || ''}</svg>`;
@@ -659,7 +660,7 @@ function PageHome(view) {
   view.innerHTML = `
 
   <section class="om" aria-labelledby="h1"><div class="om__slider" id="om-slider" aria-roledescription="carousel" aria-label="Banner"><div class="om__track">
-    <div class="om__slide" aria-roledescription="slide" aria-label="1 dari 2"><div class="om__in">
+    <div class="om__slide" aria-roledescription="slide" aria-label="1 dari 3"><div class="om__in">
     <div class="om__txt">
       <p class="om__pill">${ui('game', 18)}Top Up Game &amp; Voucher Digital</p>
       <h1 id="h1">Top Up Game<br>Lebih Cepat,<br><span>Aman, dan Simpel.</span></h1>
@@ -669,7 +670,7 @@ function PageHome(view) {
     </div>
     <img class="om__art" src="/hero/om-cards.webp" alt="Top up Mobile Legends, PUBG Mobile, dan Genshin Impact" width="840" height="530">
   </div></div>
-    <div class="om__slide om__slide--2" aria-roledescription="slide" aria-label="2 dari 2"><div class="om__in">
+    <div class="om__slide om__slide--2" aria-roledescription="slide" aria-label="2 dari 3"><div class="om__in">
       <div class="om__txt">
         <p class="om__pill">${ui('bolt', 18)}Pulsa &amp; Kuota</p>
         <h2 class="om__h">Pulsa semua<br>operator, mulai<br><span class="om__u">${rp(minPrice(PPOB.find(x => x.id === 'pulsa')))}.</span></h2>
@@ -679,7 +680,17 @@ function PageHome(view) {
       </div>
       <img class="om__art om__art--phone" src="/hero/om-phone.webp" alt="Contoh pilih nominal pulsa" width="894" height="847" loading="lazy">
     </div></div>
-  </div><div class="om__dots">${[0, 1].map(i => `<button type="button" aria-label="Banner ${i + 1}" aria-selected="${!i}" data-i="${i}"></button>`).join('')}</div></div>
+    <div class="om__slide om__slide--3" aria-roledescription="slide" aria-label="3 dari 3"><div class="om__in">
+      <div class="om__txt">
+        <p class="om__pill">${ui('grid', 18)}Bayar QRIS</p>
+        <h2 class="om__h">Satu QRIS untuk<br>semua <span class="om__u">e-wallet.</span></h2>
+        <ul class="om__feat"><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><span>Tanpa<br>Biaya Admin</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i><span>Simpan<br>Invoice</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span>Cek Status<br>Kapan Saja</span></li></ul>
+        <img class="om__wallets" src="/hero/om-wallets.webp" alt="DANA, OVO, GoPay, ShopeePay, LinkAja" width="667" height="99" loading="lazy">
+        <div class="om__cta"><a class="om__btn om__btn--main" href="/cara-pesan">Lihat Cara Pesan ${ui('arrow', 18)}</a></div>
+      </div>
+      <img class="om__art om__art--qris" src="/hero/om-qris.webp" alt="QRIS dengan Rp0 biaya admin" width="844" height="837" loading="lazy">
+    </div></div>
+  </div><div class="om__dots">${[0, 1, 2].map(i => `<button type="button" aria-label="Banner ${i + 1}" aria-selected="${!i}" data-i="${i}"></button>`).join('')}</div></div>
   <div class="om__games">
     <div class="om__gh"><div><h2>Game Populer</h2><p>Pilih game favoritmu dan top up sekarang.</p></div><a href="/topup">Lihat Semua Game ${ui('arrow', 18)}</a></div>
     <ul>${['mlbb', 'ff', 'pubg', 'genshin', 'roblox', 'hok'].map(id => GAMES.find(g => g.id === id)).filter(Boolean).map(g => `<li><a href="${Catalog.href(g)}"><img src="/games/${g.id}.jpg" alt="" width="128" height="128" loading="lazy"><span>${esc(g.name)}</span></a></li>`).join('')}</ul>

@@ -1690,3 +1690,19 @@ header.top,#top{border-bottom:1px solid #F3E6EF!important}
 .om__dots button[aria-selected="true"]{width:30px;background:#E11D63}
 @media (min-width:1024px){.om__art--phone{justify-self:center;max-width:480px}}
 .om__art--phone{-webkit-mask-image:radial-gradient(farthest-side at 55% 50%,#000 72%,transparent 100%)!important;mask-image:radial-gradient(farthest-side at 55% 50%,#000 72%,transparent 100%)!important;-webkit-mask-composite:source-over!important;mask-composite:add!important}
+/* slide QRIS + banner lebih kecil */
+.om__slide--3{background:radial-gradient(45% 70% at 88% 50%,rgba(225,29,99,.18),transparent 70%)}
+.om__wallets{display:block;width:100%;max-width:340px;height:auto;margin-top:18px}
+.om__art--qris{max-width:420px;-webkit-mask-image:radial-gradient(farthest-side at 55% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(farthest-side at 55% 50%,#000 70%,transparent 100%)}
+.om__in{padding-top:16px!important}
+.om h1,.om h2.om__h{font-size:clamp(30px,7.6vw,46px)!important;margin-top:12px}
+.om__sub{font-size:15.500px;margin-top:12px}
+.om__feat,.om__chips{margin-top:14px}
+.om__cta{margin-top:18px}
+.om__btn{min-height:48px;padding:0 22px}.om__btn--main{font-size:15.500px}
+.om__art{max-height:300px;width:auto!important;max-width:100%!important;justify-self:center;margin:4px auto 0}
+.om__slide .om__in{min-height:0}
+@media (min-width:1024px){.om__art{max-height:360px;margin:0 auto}.om__in{min-height:420px;align-items:center}}
+.om__wallets{mix-blend-mode:multiply;border-radius:12px}
+.om__art--qris{-webkit-mask-image:radial-gradient(closest-side at 52% 50%,#000 62%,transparent 100%)!important;mask-image:radial-gradient(closest-side at 52% 50%,#000 62%,transparent 100%)!important}
+@media (max-width:767px){.om__art{max-height:210px}.om__wallets{max-width:280px}}
