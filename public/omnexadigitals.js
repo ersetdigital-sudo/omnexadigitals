@@ -210,6 +210,7 @@ const UI_ICONS = {
 };
 
 UI_ICONS.bars = '<path d="M4 20v-3M10 20v-7M16 20V9M21 20V4"/>';
+UI_ICONS.bolt = '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>';
 function ui(name, size) {
   const s = size || 20;
   return `<svg class="ico" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${UI_ICONS[name] || ''}</svg>`;
@@ -657,7 +658,8 @@ function PageHome(view) {
 
   view.innerHTML = `
 
-  <section class="om" aria-labelledby="h1"><div class="om__in">
+  <section class="om" aria-labelledby="h1"><div class="om__slider" id="om-slider" aria-roledescription="carousel" aria-label="Banner"><div class="om__track">
+    <div class="om__slide" aria-roledescription="slide" aria-label="1 dari 2"><div class="om__in">
     <div class="om__txt">
       <p class="om__pill">${ui('game', 18)}Top Up Game &amp; Voucher Digital</p>
       <h1 id="h1">Top Up Game<br>Lebih Cepat,<br><span>Aman, dan Simpel.</span></h1>
@@ -666,7 +668,18 @@ function PageHome(view) {
       <div class="om__cta"><a class="om__btn om__btn--main" href="/topup">Top Up Sekarang ${ui('arrow', 18)}</a><a class="om__btn" href="/cara-pesan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M10 8.500v7l5.500-3.500z" fill="currentColor"/></svg>Lihat Cara Top Up</a></div>
     </div>
     <img class="om__art" src="/hero/om-cards.webp" alt="Top up Mobile Legends, PUBG Mobile, dan Genshin Impact" width="840" height="530">
-  </div>
+  </div></div>
+    <div class="om__slide om__slide--2" aria-roledescription="slide" aria-label="2 dari 2"><div class="om__in">
+      <div class="om__txt">
+        <p class="om__pill">${ui('bolt', 18)}Pulsa &amp; Kuota</p>
+        <h2 class="om__h">Pulsa semua<br>operator, mulai<br><span class="om__u">${rp(minPrice(PPOB.find(x => x.id === 'pulsa')))}.</span></h2>
+        <p class="om__sub">Isi nomor, pilih nominal, dan total bayar langsung terlihat.</p>
+        <ul class="om__chips"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.500"/><path d="M11 18h2"/></svg>Semua Operator</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.400 9 8 11 4.600-2 8-6 8-11V5z"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg>Bayar QRIS</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.500"/><circle cx="17" cy="17" r="2.500"/></svg>Tanpa Biaya Admin</li></ul>
+        <div class="om__cta"><a class="om__btn om__btn--main" href="${Catalog.href(PPOB.find(x => x.id === 'pulsa'))}">Isi Pulsa Sekarang ${ui('arrow', 18)}</a></div>
+      </div>
+      <img class="om__art om__art--phone" src="/hero/om-phone.webp" alt="Contoh pilih nominal pulsa" width="894" height="847" loading="lazy">
+    </div></div>
+  </div><div class="om__dots">${[0, 1].map(i => `<button type="button" aria-label="Banner ${i + 1}" aria-selected="${!i}" data-i="${i}"></button>`).join('')}</div></div>
   <div class="om__games">
     <div class="om__gh"><div><h2>Game Populer</h2><p>Pilih game favoritmu dan top up sekarang.</p></div><a href="/topup">Lihat Semua Game ${ui('arrow', 18)}</a></div>
     <ul>${['mlbb', 'ff', 'pubg', 'genshin', 'roblox', 'hok'].map(id => GAMES.find(g => g.id === id)).filter(Boolean).map(g => `<li><a href="${Catalog.href(g)}"><img src="/games/${g.id}.jpg" alt="" width="128" height="128" loading="lazy"><span>${esc(g.name)}</span></a></li>`).join('')}</ul>
@@ -688,7 +701,18 @@ function PageHome(view) {
     <div class="laci">${why}</div></section>
 
   <section class="wrap k-sec"><div class="k-cta2"><div><h2>Mau isi apa hari ini?</h2><p>Mulai dari pilih layanannya.</p></div><a class="btn btn--accent btn--lg" href="/isi-ulang">Lihat Layanan ${ui('arrow', 18)}</a></div></section>`;
-  return revealOnScroll(view);
+  const off = revealOnScroll(view);
+  // banner geser: ganti tiap 6 detik, berhenti saat diarahkan/disentuh; diam kalau pengguna minta gerak dikurangi
+  const sl = view.querySelector('#om-slider'), track = sl.querySelector('.om__track'), dots = [...sl.querySelectorAll('.om__dots button')], n = dots.length;
+  let cur = 0, timer = 0, x0 = null;
+  const show = i => { cur = (i + n) % n; track.style.transform = `translateX(-${cur * 100}%)`; dots.forEach((d, k) => d.setAttribute('aria-selected', String(k === cur))); };
+  const play = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show(cur + 1), 6000); };
+  dots.forEach(d => d.addEventListener('click', () => { show(+d.dataset.i); play(); }));
+  sl.addEventListener('mouseenter', () => clearInterval(timer)); sl.addEventListener('mouseleave', play);
+  sl.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; clearInterval(timer); }, { passive: true });
+  sl.addEventListener('touchend', e => { if (x0 !== null) { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); } x0 = null; play(); });
+  play();
+  return () => { clearInterval(timer); if (typeof off === 'function') off(); };
 }
 
 /* Elemen muncul saat masuk layar. Kelas dipasang lewat JS, jadi tanpa JS semuanya tetap terlihat. */

@@ -1671,3 +1671,22 @@ header.top,#top{border-bottom:1px solid #F3E6EF!important}
 @media (min-width:1024px){.om__in{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:20px;padding-top:30px}.om__art{max-width:none;margin:0}.om h1{font-size:clamp(46px,4.4vw,62px)}}
 .om__games li a span{min-height:2.5em;display:flex;align-items:center;justify-content:center}
 @media (max-width:767px){.om__feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.om__feat li{flex-direction:column;text-align:center;gap:6px;padding:0;margin:0;border:0;font-size:12.500px}}
+/* hero slider 2 banner */
+.om__slider{position:relative;overflow:hidden}
+.om__track{display:flex;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.om__track{transition:none}}
+.om__slide{flex:0 0 100%;min-width:0}
+.om__slide--2{background:radial-gradient(45% 70% at 85% 60%,rgba(240,52,122,.22),transparent 70%)}
+.om h2.om__h{margin:16px 0 0;font:800 clamp(34px,8.6vw,60px)/1.06 'Outfit',sans-serif;letter-spacing:-.03em;color:#17121F}
+.om__u{position:relative;display:inline-block;color:#E11D63}
+.om__u::after{content:"";position:absolute;left:22%;right:2%;bottom:-.04em;height:.08em;border-radius:99px;background:linear-gradient(90deg,#E11D63,#F7A1C2)}
+.om__chips{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.om__chips li{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;background:#fff;border:1px solid #F1E6EE;box-shadow:0 6px 14px -10px rgba(225,29,99,.45);font-weight:700;font-size:14px}
+.om__chips svg{width:18px;height:18px;color:#E11D63}
+.om__pill svg{width:18px;height:18px}
+.om__art--phone{max-width:520px;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent),linear-gradient(90deg,transparent,#000 12%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 82%,transparent),linear-gradient(90deg,transparent,#000 12%);mask-composite:intersect}
+.om__dots{display:flex;justify-content:center;gap:8px;padding:14px 0 0}
+.om__dots button{width:10px;height:10px;padding:0;border:0;border-radius:99px;background:#F1C9D9;cursor:pointer;transition:width .3s,background .3s}
+.om__dots button[aria-selected="true"]{width:30px;background:#E11D63}
+@media (min-width:1024px){.om__art--phone{justify-self:center;max-width:480px}}
+.om__art--phone{-webkit-mask-image:radial-gradient(farthest-side at 55% 50%,#000 72%,transparent 100%)!important;mask-image:radial-gradient(farthest-side at 55% 50%,#000 72%,transparent 100%)!important;-webkit-mask-composite:source-over!important;mask-composite:add!important}
